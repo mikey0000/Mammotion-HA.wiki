@@ -1,5 +1,8 @@
 # Images taken from the App
 
+To use these images in your Home Assistant configuration, place them in a dedicated folder within your configuration directory, such as `/config/www/images/`. This way, you can reference them in your Lovelace UI or custom components using a path like `/local/images/your_image.png`.
+
+
 [[images/devices/icon_fpv.png]]
 
 [[images/devices/icon_main_bg_rtk.png]]
@@ -140,6 +143,3 @@
 
 [[images/svgs/image_z.svg]]
 
-If you're planning to use these images in your Home Assistant configuration, you might consider placing them in a dedicated folder within your configuration directory, such as `/config/www/images/`. This way, you can reference them in your Lovelace UI or custom components using a path like `/local/images/your_image.png`.
-
-Additionally, if you're working on a custom integration or component for your Mammotion lawn mower, having these images readily available can greatly enhance the user experience by providing visual cues and status indicators in your UI.
