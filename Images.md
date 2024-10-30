@@ -1,9 +1,5 @@
 # Images taken from the App
 
-Here's the list of images in markdown format as requested:
-
-
-
 [[images/devices/icon_fpv.png]]
 
 [[images/devices/icon_main_bg_rtk.png]]
