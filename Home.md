@@ -4,3 +4,13 @@ This integration is under heavy development and will break on occasion, do howev
 
 ## Getting Started
  [Get Started](https://github.com/mikey0000/Mammotion-HA/wiki/Getting-Started)
+
+
+## Useful Home Assistant Cards
+
+## ESP32 BLE Proxy Guide
+ [ESP32 Setup](https://github.com/mikey0000/Mammotion-HA/wiki/ESP32-guide)
+
+
+## Disassebly guides / images
+These can be found in the images folder for now, useful for adding an ESP32 inside your mower for BLE control.

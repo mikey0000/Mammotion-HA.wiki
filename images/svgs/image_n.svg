@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg 
+version="1.1"
+    width="28"
+    height="34"
+    viewBox="0 0 28 34"
+xmlns="http://www.w3.org/2000/svg"
+xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="
+M0,10 L7,22.25 L7,34 L0,34 L0,10 Z M8.174,0 L27.804,34 L19.721,34 L0.091,0 L8.174,0 Z M28,0 L28,24 L21,11.75 L21,0 L28,0 Z
+" fill="#245F39"/>
+</svg>
