@@ -7,6 +7,7 @@ This integration is under heavy development and will break on occasion, do howev
 
 
 ## Useful Home Assistant Cards
+ [Camera Card](https://github.com/mikey0000/Mammotion-HA/wiki/Camera-Setup)
 
 ## ESP32 BLE Proxy Guide
  [ESP32 Setup](https://github.com/mikey0000/Mammotion-HA/wiki/ESP32-guide)
