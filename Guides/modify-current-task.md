@@ -8,7 +8,7 @@ This guide will help you modify your mowing plans using the `mammotion.start_mow
 Navigate to your Home Assistant interface, and go to the Developer Tools > Actions tab.
 
 **Action Name:**  
-Use `mammotion.start_mow` as the action.
+Use `mammotion.start_mow` as the action. Setting modify to true.
 
 ## 2. Modifying Cutting Height  
 **Parameter:** `cutting_height`  
@@ -33,6 +33,7 @@ Use `mammotion.start_mow` as the action.
 ```yaml
 action: mammotion.start_mow
 data:
+  modify: true
   cutting_height: 30
-  ultra_wave: "standard"
+  ultra_wave: "1"
   speed: 0.3

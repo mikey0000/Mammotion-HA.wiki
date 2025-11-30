@@ -10,5 +10,5 @@ You need/want to create a separate account for use with Home Assistant as you wi
 
 ## Guides to mowing actions
 
-- [Start mowing](https://github.com/mikey0000/Mammotion-HA/wiki/Guides/starting-a-mow)
-- [Modify a current mowing task](https://github.com/mikey0000/Mammotion-HA/wiki/Guides/modify-current-task)
+- [Start mowing](https://github.com/mikey0000/Mammotion-HA/wiki/starting-a-mow)
+- [Modify a current mowing task](https://github.com/mikey0000/Mammotion-HA/wiki/modify-current-task)
