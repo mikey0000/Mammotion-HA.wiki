@@ -109,6 +109,87 @@ button:
     name: "Reboot Mammotion Proxy"
 ```
 
+### Advanced Configuration Options
+
+This configuration gives you a switch to disconnect the constant BLE connection and allow you to use the mower with the Mammotion app.
+
+```yaml
+packages:
+  esphome.bluetooth-proxy: github://esphome/firmware/bluetooth-proxy/esp32-generic.yaml@main
+
+esphome:
+  name: esphome-web-a3d590
+  friendly_name: ESPHome BLE Proxy C3
+  min_version: 2025.5.0
+  name_add_mac_suffix: false
+  # Start connection on boot if the switch is enabled
+  on_boot:
+    priority: -10
+    then:
+      - if:
+          condition:
+            switch.is_on: termownator_switch
+          then:
+            - ble_client.connect: termownator
+
+esp32:
+  variant: ESP32C3
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+    version: recommended
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: { YOUR_KEY }
+
+# Allow Over-The-Air updates
+ota:
+  - platform: esphome
+
+improv_serial:
+
+esp32_ble:
+  max_connections: 4
+
+esp32_ble_tracker:
+
+ble_client:
+  - mac_address: XX:XX:XX:XX:XX:XX
+    id: termownator
+    auto_connect: false # Managed by the switch logic
+    on_disconnect:
+      - if:
+          condition:
+            switch.is_on: termownator_switch
+          then:
+            - ble_client.connect: termownator
+
+bluetooth_proxy:
+  active: true
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# This switch appears in Home Assistant to control the connection
+switch:
+  - platform: template
+    name: "Termownator Connection"
+    id: termownator_switch
+    icon: "mdi:bluetooth"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - ble_client.connect: termownator
+    on_turn_off:
+      - ble_client.disconnect: termownator
+```
+
 ## Usage
 
 1. Flash the ESP32 with the ESPHome configuration.
