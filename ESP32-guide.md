@@ -5,6 +5,7 @@
 This guide outlines the process of creating an ESP32-based Bluetooth Low Energy (BLE) active proxy for Mammotion lawn mowers (such as Yuka or Luba models) using ESPHome. This proxy acts as an intermediary between your lawn mower and Home Assistant, extending the mower's range and providing a more stable connection to your home automation system.
 
 ### Note
+
 You must use `esp-idf` as the framework and may need to initially flash it from a computer to get the partitions correct.
 
 ## Hardware Requirements
@@ -39,25 +40,24 @@ esp32:
   framework:
     type: esp-idf
 
-
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
 api:
   encryption:
-    key: {YOUR KEY}
+    key: { YOUR KEY }
 logger:
 ota:
   platform: esphome
 improv_serial:
 
-    #esp32_ble_tracker:
-    # scan_parameters:
-    # We currently use the defaults to ensure Bluetooth
-    # can co-exist with WiFi In the future we may be able to
-    # enable the built-in coexistence logic in ESP-IDF
-    #  active: false
+  #esp32_ble_tracker:
+  # scan_parameters:
+  # We currently use the defaults to ensure Bluetooth
+  # can co-exist with WiFi In the future we may be able to
+  # enable the built-in coexistence logic in ESP-IDF
+  #  active: false
 
 bluetooth_proxy:
   active: true
@@ -66,7 +66,7 @@ button:
   - platform: safe_mode
     name: Safe Mode Boot
     entity_category: diagnostic
-    
+
   - platform: restart
     name: "Reboot Proxy"
 
@@ -83,13 +83,16 @@ Add the following BLE configuration to enable the ESP32 to act as a proxy only f
 
 ```yaml
 esp32_ble_tracker:
-  scan_parameters:
+  scan_parameters: # optional
     interval: 1100ms
     window: 1100ms
     active: true
 
+esp32_ble:
+  max_connections: 4
+
 ble_client:
-  - mac_address: XX:XX:XX:XX:XX:XX  # Replace with your lawn mower's MAC address
+  - mac_address: XX:XX:XX:XX:XX:XX # Replace with your lawn mower's MAC address
     id: mower_ble_client
 
     on_connect:
@@ -100,14 +103,10 @@ ble_client:
       then:
         - logger.log: "Disconnected from Mammotion Lawn Mower"
 
-    services:
-      - uuid: '0000ffff-0000-1000-8000-00805f9b34fb'
-
 # Add the restart button
 button:
   - platform: restart
     name: "Reboot Mammotion Proxy"
-
 ```
 
 ## Usage
@@ -116,7 +115,6 @@ button:
 2. Position the ESP32 within range of both your Wi-Fi network and the Mammotion lawn mower.
 3. The ESP32 will automatically connect to your Wi-Fi network and start scanning for the lawn mower.
 4. Once connected you can add your mower in Home Assistant.
-
 
 ## Troubleshooting
 
