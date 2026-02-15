@@ -36,6 +36,7 @@ type: custom:camera-agora-card
 entity: camera.your_mower_name_none
 enableJoystick: true
 use_wifi: true # affects joystick controls as most models only work over BLE
+speed: 0.2
 ```
 
 5. Click **Save**.
