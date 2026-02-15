@@ -27,8 +27,7 @@ To show a custom icon for your mower on the map:
 
 1. Open a **File Manager** (like the File Editor or Samba) in Home Assistant.
 2. Navigate to your `/config/www/` folder.
-3. Create a new folder named `media` (if it doesn't already exist).
-4. Upload your mower image (e.g., `luba_icon.png`) to this folder.
+3. Media images are provided in ha-mammotion-map in `dist/assets`
    - The public URL for this file will be `/local/media/your_picture_name.png`.
 
 ## 4. Configure the GPS Map Card
@@ -45,7 +44,7 @@ tile_layer_url: /local/map/{z}/{x}/{y}.png
 zoom: 20
 entities:
   - entity: device_tracker.your_luba_id
-    picture: /local/media/your_picture_name.png
+    picture: /local/community/ha-mammotion-map/dist/assets/your_picture_name.png
     size: 20
     display: marker
     history_start: 24 hours ago
@@ -57,8 +56,60 @@ tile_layers:
     maxZoom: 22
 ```
 
+### GeoJson Areas
+
+You can add areas to the map by exporting the diagnostics data from Home Assistant and pulling out the generated_geojson data and saving it to /local/assets/map.json.
+
+Then add the following to your map card:
+
+```yaml
+plugins:
+  - name: geoJson
+    url: /local/community/ha-mammotion-map/dist/geojson.js
+    options:
+      url: /local/assets/map.json
+      offset_lat: -3.3
+      offset_lon: 0.5
+```
+
+The offset allows you to make the same adjustment to the map as you would in the Mammotion app to align satellite view with the mower.
+
 ### Key Parameters:
 
 - **`focus_entity`**: Keeps the map centered on your mower.
 - **`history_start`**: Shows the path taken by the mower in the last 24 hours.
 - **`tile_layers`**: We use ArcGIS World Imagery for a high-quality satellite view.
+
+### Full Example
+
+```yaml
+type: custom:map-card
+theme_mode: light
+focus_entity: device_tracker.luba_vs563l6h_offset
+tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
+zoom: 20
+plugins:
+  - name: geoJson
+    url: /local/community/ha-mammotion-map/dist/geojson.js
+    options:
+      url: /local/assets/map.json
+      offset_lat: -3.3
+      offset_lon: 0.5
+entities:
+  - entity: device_tracker.luba_vs563l6h_offset
+    picture: /local/community/ha-mammotion-map/dist/assets/mapbox_car_icon_map.png
+    size: 20
+    display: marker
+    history_start: 24 hours ago
+    history_line_color: blue
+    history_show_dots: false
+card_size: 7
+tile_layers:
+  - url: >-
+      https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+default_zoom: 20
+tile_layer_options:
+  maxZoom: 24
+  maxNativeZoom: 21
+  minZoom: 14
+```
