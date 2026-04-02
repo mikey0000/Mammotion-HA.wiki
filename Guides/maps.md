@@ -11,7 +11,7 @@ First, you need to add the required repositories to HACS:
 3. Add the following URLs one by one:
    - **Repository**: `https://github.com/nathan-gs/ha-map-card`
      - **Type**: `Dashboard`
-   - **Repository**: `https://github.com/mikey0000/ha-mammotion-map`
+   - **Repository**: `https://github.com/mikey0000/ha-mammotion-assets`
      - **Type**: `Dashboard`
 4. Click **ADD** for each.
 
@@ -27,7 +27,7 @@ To show a custom icon for your mower on the map:
 
 1. Open a **File Manager** (like the File Editor or Samba) in Home Assistant.
 2. Navigate to your `/config/www/` folder.
-3. Media images are provided in ha-mammotion-map in `dist/assets`
+3. Media images are provided in ha-mammotion-assets in `dist/assets`
    - The public URL for this file will be `/local/media/your_picture_name.png`.
 
 ## 4. Configure the GPS Map Card
@@ -39,39 +39,39 @@ Add a **Manual Card** to your dashboard and paste the following YAML.
 
 ```yaml
 type: custom:map-card
-focus_entity: device_tracker.your_luba_id
-tile_layer_url: /local/map/{z}/{x}/{y}.png
-zoom: 20
+theme_mode: light
+focus_entity: device_tracker.yuka_mntxvhbe_offset
+tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
+zoom: 22
+plugins:
+  - name: geoJson
+    url: /local/community/ha-mammotion-assets/dist/geojson.js
+    options:
+      offset_lat: -13.8
+      offset_lon: -13.3
+      rotation_deg: 0
+      entity_id: lawn_mower.yuka_mntxvhbe
 entities:
-  - entity: device_tracker.your_luba_id
-    picture: /local/community/ha-mammotion-map/dist/assets/your_picture_name.png
-    size: 20
+  - entity: device_tracker.yuka_mntxvhbe_offset
+    picture: >-
+      /local/community/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
+    size: 24
     display: marker
-    history_start: 24 hours ago
-    history_line_color: blue
-    history_show_dots: false
-card_size: 9
+card_size: 7
 tile_layers:
-  - url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-    maxZoom: 22
+  - url: >-
+      https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+default_zoom: 20
+tile_layer_options:
+  maxZoom: 24
+  maxNativeZoom: 21
+  minZoom: 14
 ```
 
 ### GeoJson Areas
+These will be fetched automatically along with mow progress map data
 
-You can add areas to the map by exporting the diagnostics data from Home Assistant and pulling out the generated_geojson data and saving it to /local/assets/map.json.
-
-Then add the following to your map card:
-
-```yaml
-plugins:
-  - name: geoJson
-    url: /local/community/ha-mammotion-map/dist/geojson.js
-    options:
-      url: /local/assets/map.json
-      offset_lat: -3.3
-      offset_lon: 0.5
-```
-
+## Offset
 The offset allows you to make the same adjustment to the map as you would in the Mammotion app to align satellite view with the mower.
 
 ### Key Parameters:
@@ -85,24 +85,23 @@ The offset allows you to make the same adjustment to the map as you would in the
 ```yaml
 type: custom:map-card
 theme_mode: light
-focus_entity: device_tracker.luba_vs563l6h_offset
+focus_entity: device_tracker.yuka_mntxvhbe_offset
 tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
-zoom: 20
+zoom: 22
 plugins:
   - name: geoJson
-    url: /local/community/ha-mammotion-map/dist/geojson.js
+    url: /local/community/ha-mammotion-assets/dist/geojson.js
     options:
-      url: /local/assets/map.json
-      offset_lat: -3.3
-      offset_lon: 0.5
+      offset_lat: -13.8
+      offset_lon: -13.3
+      rotation_deg: 0
+      entity_id: lawn_mower.yuka_mntxvhbe
 entities:
-  - entity: device_tracker.luba_vs563l6h_offset
-    picture: /local/community/ha-mammotion-map/dist/assets/mapbox_car_icon_map.png
-    size: 20
+  - entity: device_tracker.yuka_mntxvhbe_offset
+    picture: >-
+      /local/community/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
+    size: 24
     display: marker
-    history_start: 24 hours ago
-    history_line_color: blue
-    history_show_dots: false
 card_size: 7
 tile_layers:
   - url: >-
