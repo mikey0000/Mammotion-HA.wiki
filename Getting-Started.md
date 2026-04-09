@@ -12,8 +12,8 @@ You need/want to create a separate account for use with Home Assistant as you wi
 
 ## Setup Guides
 
-- [Camera Setup (WebRTC)](./Guides/camera)
-- [Map Configuration](./Guides/maps)
+- [Camera Setup (WebRTC)](./camera)
+- [Map Configuration](./maps)
 - [ESP32 Bluetooth Proxy Guide](./ESP32-guide)
 
 ## Guides to Mowing Actions

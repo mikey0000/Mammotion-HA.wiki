@@ -4,15 +4,15 @@ This integration is under heavy development and will break on occasion, do howev
 
 ## Getting Started
 
-[Get Started](https://github.com/mikey0000/Mammotion-HA/wiki/Getting-Started)
+[Get Started](./Getting-Started)
 
 ## Useful Home Assistant Cards
 
-[Camera Card](https://github.com/mikey0000/Mammotion-HA/wiki/Guides/camera)
+[Camera Card](./camera)
 
 ## ESP32 BLE Proxy Guide
 
-[ESP32 Setup](https://github.com/mikey0000/Mammotion-HA/wiki/ESP32-guide)
+[ESP32 Setup](./ESP32-guide)
 
 ## Disassebly guides / images
 
