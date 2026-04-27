@@ -40,21 +40,19 @@ Add a **Manual Card** to your dashboard and paste the following YAML.
 ```yaml
 type: custom:map-card
 theme_mode: light
-focus_entity: device_tracker.yuka_mntxvhbe_offset
+focus_entity: device_tracker.yuka_mntxvhbe
 tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
 zoom: 22
 plugins:
   - name: geoJson
-    url: /local/community/ha-mammotion-assets/dist/geojson.js
+    url: /hacsfiles/ha-mammotion-assets/dist/geojson.js
     options:
-      offset_lat: -13.8
-      offset_lon: -13.3
       rotation_deg: 0
       entity_id: lawn_mower.yuka_mntxvhbe
 entities:
-  - entity: device_tracker.yuka_mntxvhbe_offset
+  - entity: device_tracker.yuka_mntxvhbe
     picture: >-
-      /local/community/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
+      /hacsfiles/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
     size: 24
     display: marker
 card_size: 7
@@ -73,6 +71,7 @@ These will be fetched automatically along with mow progress map data
 
 ## Offset
 The offset allows you to make the same adjustment to the map as you would in the Mammotion app to align satellite view with the mower.
+This can be done from the Map offset latitude and longitude in the configuration number sensors
 
 ### Key Parameters:
 
@@ -85,19 +84,17 @@ The offset allows you to make the same adjustment to the map as you would in the
 ```yaml
 type: custom:map-card
 theme_mode: light
-focus_entity: device_tracker.yuka_mntxvhbe_offset
+focus_entity: device_tracker.yuka_mntxvhbe
 tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
 zoom: 22
 plugins:
   - name: geoJson
     url: /local/community/ha-mammotion-assets/dist/geojson.js
     options:
-      offset_lat: -13.8
-      offset_lon: -13.3
       rotation_deg: 0
       entity_id: lawn_mower.yuka_mntxvhbe
 entities:
-  - entity: device_tracker.yuka_mntxvhbe_offset
+  - entity: device_tracker.yuka_mntxvhbe
     picture: >-
       /local/community/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
     size: 24
