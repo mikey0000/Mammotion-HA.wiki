@@ -20,7 +20,7 @@ To enable the WebRTC client, you must add the Agora library to your Home Assista
 3. Select **Resources**.
 4. Click **Add Resource**.
 5. Enter the following details:
-   - **URL**: `/local/community/ha-mammotion-assets/dist/agora-client.js`
+   - **URL**: `/hacsfiles/ha-mammotion-assets/dist/agora-client.js`
    - **Type**: `JavaScript module`
 6. Click **Save**.
 7. **Hard refresh** your browser (usually `Ctrl + F5` or `Cmd + Shift + R`) to load the new resource.

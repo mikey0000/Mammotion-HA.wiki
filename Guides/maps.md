@@ -28,7 +28,7 @@ To show a custom icon for your mower on the map:
 1. Open a **File Manager** (like the File Editor or Samba) in Home Assistant.
 2. Navigate to your `/config/www/` folder.
 3. Media images are provided in ha-mammotion-assets in `dist/assets`
-   - The public URL for this file will be `/local/media/your_picture_name.png`.
+   - The public URL for this file look like `/hacsfiles/ha-mammotion-assets/assets/../your_picture_name.png`.
 
 ## 4. Configure the GPS Map Card
 
@@ -89,14 +89,14 @@ tile_layer_url: /local/assets/tiles/{z}/{x}/{y}.png
 zoom: 22
 plugins:
   - name: geoJson
-    url: /local/community/ha-mammotion-assets/dist/geojson.js
+    url: /hacsfiles/ha-mammotion-assets/dist/geojson.js
     options:
       rotation_deg: 0
       entity_id: lawn_mower.yuka_mntxvhbe
 entities:
   - entity: device_tracker.yuka_mntxvhbe
     picture: >-
-      /local/community/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
+      /hacsfiles/ha-mammotion-assets/dist/assets/map/dc_newui_icon_map_yuka_mn_white.png
     size: 24
     display: marker
 card_size: 7
